@@ -1,1 +1,31 @@
-(()=>{const key='aip-appearance-v1',valid=['original','paper','modern'];let theme='original';try{const saved=localStorage.getItem(key);if(valid.includes(saved))theme=saved}catch{}document.documentElement.dataset.appearance=theme;document.addEventListener('DOMContentLoaded',()=>{const select=document.querySelector('.appearance-switch select');if(!select)return;select.value=theme;select.addEventListener('change',()=>{if(!valid.includes(select.value))return;document.documentElement.dataset.appearance=select.value;try{localStorage.setItem(key,select.value)}catch{}})})})();
+(function () {
+  'use strict';
+  var key = 'aip-appearance-v1';
+  var valid = ['original', 'paper', 'modern'];
+  var root = document.documentElement;
+  function apply(value, persist) {
+    if (valid.indexOf(value) === -1) return;
+    root.setAttribute('data-appearance', value);
+    var controls = document.querySelectorAll('.appearance-switch select');
+    for (var i = 0; i < controls.length; i++) controls[i].value = value;
+    if (persist) { try { localStorage.setItem(key, value); } catch (error) {} }
+  }
+  var saved = 'original';
+  try { saved = localStorage.getItem(key) || 'original'; } catch (error) {}
+  apply(valid.indexOf(saved) !== -1 ? saved : 'original', false);
+  function sync() { apply(root.getAttribute('data-appearance') || 'original', false); }
+  function handle(event) {
+    var control = event.target;
+    if (control && control.matches && control.matches('.appearance-switch select')) {
+      apply(control.value, true);
+    }
+  }
+  document.addEventListener('input', handle);
+  document.addEventListener('change', handle);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync);
+  else sync();
+  window.addEventListener('pageshow', sync);
+  window.addEventListener('storage', function (event) {
+    if (event.key === key) apply(event.newValue || 'original', false);
+  });
+})();
