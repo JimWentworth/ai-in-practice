@@ -2,7 +2,7 @@
 
 A weekly field guide by Jim Wentworth for educators who want to explore, adapt, and build with AI. Each issue connects a teaching idea with a resource readers can try and notes on how it was built.
 
-[Live site](https://jimwentworth.github.io/ai-in-practice/index.html) · [Cover style and production workflow](THUMBNAILS.md)
+[Live site](https://jimwentworth.github.io/ai-in-practice/index.html) · [Editorial workflow and issue review](EDITORIAL.md) · [Cover style and production workflow](THUMBNAILS.md)
 
 ## Start here
 
@@ -34,11 +34,3 @@ Open [the local homepage](http://localhost:8000/index.html). The checked-in HTML
 4. Commit the intended HTML, generator changes, and approved assets together on `main`. Check the Pages deployment in [GitHub Actions](https://github.com/JimWentworth/ai-in-practice/actions), then open the live homepage, archive, and issue. For cover updates, verify the live image URL and check the thumbnail in the homepage and neighboring issues.
 
 The homepage promotes a prepared issue on its scheduled date using America/Chicago time. JavaScript updates the view when the page loads, so promotion does not require a new deployment that Thursday. The static homepage also has a build-date fallback. Upcoming issue pages, archive entries, and preview links are publicly accessible as soon as deployed. Keep material that needs to stay private out of the published branch.
-
-## Handoff as of December 10, 2026
-
-| Issue | Date | Cover status |
-| --- | --- | --- |
-| 04 · Making interactive learning accessible | December 17 | Approved PNG deployed |
-| 05 · Building AI fluency, one concept at a time | December 24 | Approved PNG |
-| 06 · The Reflective Brain: Knowing What You Know | December 31 | Approved PNG |
