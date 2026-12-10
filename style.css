@@ -54,3 +54,6 @@ html[data-appearance="illinois"] header a:focus-visible,html[data-appearance="il
 
 /* Editorial calendar: use the same card treatment as previous issues. */
 .schedule-cadence{font-size:13px;color:#526169}.schedule-summary{font-size:14px;color:#526169;margin:12px 0}.schedule-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;margin-top:22px}.schedule-status{font-size:12px;letter-spacing:0;font-weight:650;color:#2a6350}.open-card .schedule-status{color:#526169}.schedule-placeholder{aspect-ratio:1000/650;display:grid;place-items:center;background:#eeeee7;border-bottom:1px dashed #cdd0ca;color:#87928f}.schedule-placeholder span{font-size:40px;font-weight:300;line-height:1}.schedule-grid .open-card{background:#f9f9f6;border:1px dashed #cdd0ca}.schedule-grid .open-card h3{color:#526169;font-size:24px}.schedule-grid .open-card p{color:#526169}html[data-appearance="modern"] .schedule-placeholder{background:#f1f5fa;color:#8395ab}html[data-appearance="illinois"] .schedule-placeholder{background:#eef2f7;color:#8395ab}@media(max-width:740px){.schedule-grid{grid-template-columns:1fr}.schedule-cadence{font-size:12px}}
+
+/* Defensive rule: never display legacy empty editorial placeholders. */
+#issue-schedule .open-card,#issue-schedule .schedule-row.open{display:none!important}
