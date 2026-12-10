@@ -52,7 +52,7 @@ for slug,(heading,sub,names,descs,foot,ink,accent) in preview_data.items():
     svg+=f'<text x="75" y="557" fill="{ink}" font-family="Arial" font-size="15" font-weight="bold" letter-spacing="1">{foot}</text><text x="50" y="626" fill="white" font-family="Arial" font-size="15">AI IN PRACTICE  /  ILLUSTRATED RESOURCE PREVIEW</text></svg>'
     (root/'images'/f'{slug}.svg').write_text(svg)
 def image_ext(slug):
-    return 'png' if slug in ('rag-compare','flipcards','problem-solving','model-matching') else 'svg'
+    return 'png' if slug in ('rag-compare','flipcards','problem-solving','model-matching','ai-concepts','reflective-brain') else 'svg'
 
 def image_size(slug):
     return 'width="1672" height="941"' if image_ext(slug) == 'png' else 'width="1000" height="650"'
@@ -60,6 +60,10 @@ def image_size(slug):
 def image_alt(resource, fallback):
     if resource['slug'] == 'model-matching':
         return 'Three matching activity panels show mouse drag and drop, Tab and Enter keyboard controls, and visual and announced feedback.'
+    if resource["slug"] == "ai-concepts":
+        return 'A path connects what educators know about AI, what they need to learn, and how they will teach it.'
+    if resource["slug"] == "reflective-brain":
+        return 'A head in profile beside a feedback loop labeled Monitor, Evaluate, and Adjust.'
     return fallback
 
 def art(n,prefix=''):

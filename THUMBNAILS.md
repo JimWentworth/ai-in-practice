@@ -6,6 +6,8 @@
 | 02 · Beyond the basic prompt | [flipcards.png](images/flipcards.png) | A split layout pairs the headline with a visual toolkit of prompt components. |
 | 03 · Giving AI the right knowledge | [rag-compare.png](images/rag-compare.png) | A comparison gives model knowledge, web search and RAG distinct illustrations. |
 | 04 · Making interactive learning accessible | [model-matching.png](images/model-matching.png) | Three panels illustrate mouse drag and drop, Tab and Enter controls, and feedback. |
+| 05 · Building AI fluency, one concept at a time | [ai-concepts.png](images/ai-concepts.png) | A staggered path links prior knowledge, learning needs, and teaching. |
+| 06 · The Reflective Brain: Knowing What You Know | [reflective-brain.png](images/reflective-brain.png) | A profile and feedback loop show monitoring, evaluating, and adjusting. |
 
 ## Visual style
 

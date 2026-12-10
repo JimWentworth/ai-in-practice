@@ -40,7 +40,5 @@ The homepage promotes a prepared issue on its scheduled date using America/Chica
 | Issue | Date | Cover status |
 | --- | --- | --- |
 | 04 · Making interactive learning accessible | December 17 | Approved PNG deployed |
-| 05 · Building AI fluency, one concept at a time | December 24 | Draft generated for review. The site currently uses the SVG. |
-| 06 · The Reflective Brain: Knowing What You Know | December 31 | Draft generated for review. The site currently uses the SVG. |
-
-After approval, follow the cover workflow for Issues 05 and 06 using the resource slugs `ai-concepts` and `reflective-brain`.
+| 05 · Building AI fluency, one concept at a time | December 24 | Approved PNG |
+| 06 · The Reflective Brain: Knowing What You Know | December 31 | Approved PNG |
