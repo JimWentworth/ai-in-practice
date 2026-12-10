@@ -2,6 +2,7 @@
 
 | Issue | Approved cover | Visual approach |
 | --- | --- | --- |
+| 00 · Map the connections | [conceptual-atlas.png](images/conceptual-atlas.png) | A single five-node illustration with a short headline and ample white space. |
 | 01 · Better thinking, better prompting | [problem-solving.png](images/problem-solving.png) | A four-step workflow from problem to strategy, prompt and reflection. |
 | 02 · Beyond the basic prompt | [flipcards.png](images/flipcards.png) | A split layout pairs the headline with a visual toolkit of prompt components. |
 | 03 · Giving AI the right knowledge | [rag-compare.png](images/rag-compare.png) | A comparison gives model knowledge, web search and RAG distinct illustrations. |
@@ -11,7 +12,7 @@
 
 ## Visual style
 
-Use a 1672 × 941 landscape canvas with a light background, a small uppercase AI IN PRACTICE masthead, a prominent dark headline and a short subtitle. Use high-contrast type, simple iconography and restrained accents. Keep the headline legible at homepage tile size and leave room around the edges for cropping.
+Use a 1672 × 941 landscape canvas with a light background, a small uppercase AI IN PRACTICE masthead, a prominent dark headline and a short subtitle. Use high-contrast type, simple iconography and restrained accents. For an archive tile, start with one focal illustration and omit the subtitle when the headline carries the idea. Keep the headline legible at homepage tile size and leave room around the edges for cropping.
 
 Choose a composition that fits the teaching idea. A sequence can show a workflow, a toolkit can organize components and a comparison can make distinctions visible. Vary the layout across issues while keeping the masthead and type hierarchy consistent. Draw from the article and its artifact so each label and illustration represents a feature readers can find or an idea the article explains.
 
