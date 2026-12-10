@@ -57,3 +57,6 @@ html[data-appearance="illinois"] header a:focus-visible,html[data-appearance="il
 
 /* Defensive rule: never display legacy empty editorial placeholders. */
 #issue-schedule .open-card,#issue-schedule .schedule-row.open{display:none!important}
+
+/* Keep article tiles aligned while preserving the approved image compositions. */
+.card .artifact-thumb,.issue-link .artifact-thumb{aspect-ratio:16/9;object-fit:contain;background:#fff}
