@@ -4,3 +4,45 @@ body{background:#f8f6f0;color:#172c3b}.shell{max-width:1220px}header{background:
 .article-nav{margin:18px 0 24px;padding:13px 16px;border-top:1px solid #cdd0ca;border-bottom:1px solid #cdd0ca;background:#eeeee7;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 15px;font-size:14px;line-height:1.5}.article-nav a{color:#244f58;text-decoration:underline;text-underline-offset:3px;font-weight:600}.article-nav a:hover{color:#9c4128}.article-nav a:focus-visible{outline:2px solid #13294b;outline-offset:3px}.article h2[id]{scroll-margin-top:24px}.article h2[id]:target{ text-decoration:underline;text-decoration-color:#b65034;text-underline-offset:7px;text-decoration-thickness:2px }
 
 .issue-nav{margin-top:44px;padding-top:24px;border-top:1px solid #cdd0ca;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.issue-link{display:flex;flex-direction:column;gap:8px;padding:14px;background:white;border:1px solid #d9ddd9;color:#172c3b;text-decoration:none;min-width:0}.issue-link.next{grid-column:2}.issue-link img{width:100%;height:auto;display:block}.issue-link .direction{font-size:12px;font-weight:750;color:#9c4128;text-transform:uppercase;letter-spacing:.07em}.issue-link .issue-title{font:22px/1.2 Georgia,serif}.issue-link .tag{margin:0}.issue-link:hover .issue-title{text-decoration:underline}.issue-link:hover{border-color:#9c4128}@media(max-width:520px){.issue-nav{grid-template-columns:1fr}.issue-link.next{grid-column:1}}
+
+/* Appearance selector: quiet, but keyboard and touch accessible. */
+header .shell{position:relative;padding-right:116px}
+.appearance-switch{position:absolute;right:28px;top:12px;display:flex;align-items:center;gap:3px;color:#64747b;font-size:12px;line-height:1.2}
+.appearance-switch select{font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:3px;padding:5px 2px;max-width:86px;cursor:pointer}
+.appearance-switch:hover select,.appearance-switch select:focus-visible{border-color:#8a999d}
+.appearance-switch select:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:740px){header .shell{padding-right:104px}.appearance-switch{right:18px;top:12px}}
+/* Paper: a restrained, print-inspired reading experience. */
+html[data-appearance="paper"] body{background:#f4f0e6;color:#302e28;font:18px/1.75 Georgia,serif}
+html[data-appearance="paper"] header{background:#f4f0e6;border-color:#c9c0ae}
+html[data-appearance="paper"] .brand{color:#39352d;font-weight:normal}
+html[data-appearance="paper"] .shell{max-width:1100px}
+html[data-appearance="paper"] .article{max-width:690px}
+html[data-appearance="paper"] .mast h1,html[data-appearance="paper"] .article h1{font-weight:normal;letter-spacing:-1.5px}
+html[data-appearance="paper"] .mast p,html[data-appearance="paper"] .article .deck,html[data-appearance="paper"] .card p,html[data-appearance="paper"] .tag,html[data-appearance="paper"] footer,html[data-appearance="paper"] .draft,html[data-appearance="paper"] .article-figure figcaption{color:#60574b}
+html[data-appearance="paper"] a,html[data-appearance="paper"] .article-nav a{color:#59452e}
+html[data-appearance="paper"] .eyebrow,html[data-appearance="paper"] .card .tag,html[data-appearance="paper"] .issue-link .direction{color:#854a32}
+html[data-appearance="paper"] .hero{background:#e6decc;color:#302e28;border:1px solid #c9c0ae}
+html[data-appearance="paper"] .hero h2,html[data-appearance="paper"] .hero p,html[data-appearance="paper"] .hero .eyebrow{color:#3e382e}
+html[data-appearance="paper"] .hero .read{background:#59452e;color:white}
+html[data-appearance="paper"] .hero .artifact-thumb{transform:none;box-shadow:none}
+html[data-appearance="paper"] .card,html[data-appearance="paper"] .resource,html[data-appearance="paper"] .build-item,html[data-appearance="paper"] .issue-link{background:#fffdf7;border-color:#c9c0ae}
+html[data-appearance="paper"] .article-nav,html[data-appearance="paper"] .article blockquote{background:#eae3d4;border-color:#b5a68e}
+html[data-appearance="paper"] .prompt-box{background:#39352d}
+html[data-appearance="paper"] .card h3 a,html[data-appearance="paper"] .issue-title{color:#302e28}
+html[data-appearance="paper"] .appearance-switch{color:#60574b}
+/* Modern: white canvas, strong typography and clean geometry. */
+html[data-appearance="modern"] body{background:#fff;color:#182231;font:17px/1.65 system-ui,sans-serif}
+html[data-appearance="modern"] header{background:white;border-color:#e0e6ec}
+html[data-appearance="modern"] .brand,html[data-appearance="modern"] .mast h1,html[data-appearance="modern"] .hero h2,html[data-appearance="modern"] .article h1,html[data-appearance="modern"] .article h2,html[data-appearance="modern"] .section-head h2,html[data-appearance="modern"] .card h3,html[data-appearance="modern"] .build-item h3,html[data-appearance="modern"] .issue-link .issue-title{font-family:system-ui,sans-serif;font-weight:720;letter-spacing:-.035em}
+html[data-appearance="modern"] .hero{background:#e8eff8;color:#182231;border-radius:14px;border:1px solid #d5e1ef}
+html[data-appearance="modern"] .hero h2,html[data-appearance="modern"] .hero p{color:#182231}
+html[data-appearance="modern"] .hero .eyebrow,html[data-appearance="modern"] .eyebrow,html[data-appearance="modern"] .card .tag,html[data-appearance="modern"] .issue-link .direction{color:#355f94}
+html[data-appearance="modern"] a,html[data-appearance="modern"] .article-nav a{color:#24568d}
+html[data-appearance="modern"] .hero .read{background:#24568d;color:white;border-radius:6px}
+html[data-appearance="modern"] .hero .artifact-thumb{transform:none;box-shadow:none}
+html[data-appearance="modern"] .card,html[data-appearance="modern"] .issue-link,html[data-appearance="modern"] .resource,html[data-appearance="modern"] .build-item{border-color:#dce4ed;border-radius:10px;background:white}
+html[data-appearance="modern"] .article-nav,html[data-appearance="modern"] .article blockquote{background:#f1f5fa;border-color:#b8cce3;border-radius:6px}
+html[data-appearance="modern"] .resource{border-left-color:#24568d}
+html[data-appearance="modern"] .prompt-box{background:#233c5a;border-radius:8px}
+html[data-appearance="modern"] .card h3 a,html[data-appearance="modern"] .issue-title{color:#182231}
