@@ -52,14 +52,20 @@ for slug,(heading,sub,names,descs,foot,ink,accent) in preview_data.items():
     svg+=f'<text x="75" y="557" fill="{ink}" font-family="Arial" font-size="15" font-weight="bold" letter-spacing="1">{foot}</text><text x="50" y="626" fill="white" font-family="Arial" font-size="15">AI IN PRACTICE  /  ILLUSTRATED RESOURCE PREVIEW</text></svg>'
     (root/'images'/f'{slug}.svg').write_text(svg)
 def image_ext(slug):
-    return 'png' if slug in ('rag-compare','flipcards','problem-solving') else 'svg'
+    return 'png' if slug in ('rag-compare','flipcards','problem-solving','model-matching') else 'svg'
 
 def image_size(slug):
     return 'width="1672" height="941"' if image_ext(slug) == 'png' else 'width="1000" height="650"'
 
+def image_alt(resource, fallback):
+    if resource['slug'] == 'model-matching':
+        return 'Three matching activity panels show mouse drag and drop, Tab and Enter keyboard controls, and visual and announced feedback.'
+    return fallback
+
 def art(n,prefix=''):
     r=resources[n][0]
-    return f'<img class="artifact-thumb" src="{prefix}images/{r["slug"]}.{image_ext(r["slug"])}" alt="Illustrated preview of {escape(r["name"])} showing its main learning features" {image_size(r["slug"])}>'
+    alt = image_alt(r, f"Illustrated preview of {r['name']} showing its main learning features")
+    return f'<img class="artifact-thumb" src="{prefix}images/{r["slug"]}.{image_ext(r["slug"])}" alt="{escape(alt)}" {image_size(r["slug"])}>'
 def source_label(r):
     if r['slug'] == 'reflective-brain': return 'Watch original video →'
     return 'Open original Claude artifact →' if r['slug'] == 'ai-concepts' else 'Inspect original HTML source →'
@@ -69,7 +75,8 @@ def build_section(p):
         return "<section class=\"build-section\" id=\"how-we-built\"><p class=\"eyebrow\">Behind the artifact</p><h2>How we built this</h2><p>This video was produced through a collaboration between ChatGPT and Google Vids, starting with a PowerPoint presentation rather than a video script.</p><div class=\"build-item\"><p class=\"eyebrow\">Step 1 · ChatGPT</p><h3>Develop the PowerPoint presentation</h3><p>On December 2, 2026, we used ChatGPT to develop the original PowerPoint for installment 09 of The Learning Brain series: The Reflective Brain: Metacognition and Self-Regulated Learning. The resulting file was <code>the_learning_brain_metacognition.pptx</code>.</p><p class=\"tag\">Original ChatGPT development conversation: shared link pending.</p></div><div class=\"build-item\"><p class=\"eyebrow\">Step 2 · Google Drive and Google Vids</p><h3>Convert the slides into a narrated video</h3><p>We uploaded the PowerPoint file to Google Drive and used the Convert to Video option to generate narration and animation in Google Vids. This allowed us to repurpose the presentation as a short video resource without manually recording the narration or animating every slide.</p><a href=\"https://docs.google.com/videos/d/1AYH8qEDignwp3D9Hp03A0ysDInbmUv_rlvoOzC-rC1k/play\" target=\"_blank\" rel=\"noopener noreferrer\">View the Google Vids version →</a></div><div class=\"build-item\"><p class=\"eyebrow\">Step 3 · Share the resource</p><h3>Export and publish the MP4</h3><p>We exported the video as an MP4, uploaded it to Google Drive and enabled public viewing so faculty could access it without needing access to the original development conversation.</p><a href=\"https://drive.google.com/file/d/1tI_Ju5XhPSo2Gm-yopujMyB-ES4OP0iq/view?usp=sharing\" target=\"_blank\" rel=\"noopener noreferrer\">Watch the exported video →</a></div><h3>Before sharing your version</h3><p>Review the generated narration for accuracy, check that the animation supports rather than distracts from the instructional message, and verify captions, transcript accuracy and visual accessibility. The conversion workflow does not replace educational or editorial review.</p></section>"
     result='<section class="build-section" id="how-we-built"><p class="eyebrow">Behind the artifact</p><h2>How we built this</h2><p>These notes are based on the published source and available development records. Original creation prompts were not recovered; the prompts below are reconstructed starting points, not transcripts of the original conversation.</p>'
     for i,r in enumerate(resources[p['num']]):
-        result+=f'<div class="build-item"><img class="artifact-thumb" src="../images/{r["slug"]}.{image_ext(r["slug"])}" alt="Illustrated preview of {escape(r["name"])}" {image_size(r["slug"])}><p class="eyebrow">{r["kind"]}</p><h3>{escape(r["name"])}</h3><p>{escape(r["detail"])}</p><a href="{r["source"]}" target="_blank" rel="noopener noreferrer">{source_label(r)}</a><div class="prompt-box"><div class="prompt-head"><strong>Reconstructed creation prompt</strong><button type="button" class="copy-prompt" aria-label="Copy reconstructed prompt for {escape(r["name"])}">Copy prompt</button></div><pre>{escape(r["prompt"])}</pre><span class="copy-status" role="status"></span></div></div>'
+        alt = image_alt(r, f"Illustrated preview of {r['name']}")
+        result+=f'<div class="build-item"><img class="artifact-thumb" src="../images/{r["slug"]}.{image_ext(r["slug"])}" alt="{escape(alt)}" {image_size(r["slug"])}><p class="eyebrow">{r["kind"]}</p><h3>{escape(r["name"])}</h3><p>{escape(r["detail"])}</p><a href="{r["source"]}" target="_blank" rel="noopener noreferrer">{source_label(r)}</a><div class="prompt-box"><div class="prompt-head"><strong>Reconstructed creation prompt</strong><button type="button" class="copy-prompt" aria-label="Copy reconstructed prompt for {escape(r["name"])}">Copy prompt</button></div><pre>{escape(r["prompt"])}</pre><span class="copy-status" role="status"></span></div></div>'
     return result+'<h3>Before sharing your version</h3><p>Review examples for disciplinary accuracy; test keyboard navigation, mobile layout and all interactive states. Use only public or approved source material. Treat AI-generated code as a draft and inspect it before deploying.</p></section><script>document.querySelectorAll(".copy-prompt").forEach(b=>b.addEventListener("click",async()=>{const box=b.closest(".prompt-box"),status=box.querySelector(".copy-status");try{await navigator.clipboard.writeText(box.querySelector("pre").textContent);status.textContent="Copied."}catch(e){status.textContent="Select and copy the prompt manually."}}));</script>'
 import re
 
