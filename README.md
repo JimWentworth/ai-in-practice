@@ -1,3 +1,2 @@
 # AI in Practice
-
-Independent editorial site exploring AI in teaching and learning. Initial articles are editorial drafts.
+Independent static editorial site prototype. Open index.html locally or publish the directory to a separate GitHub Pages repository. Three draft articles are included. No journal navigation, registry data or credentials are included. Dates remain pending until approval. Add future articles to the posts list in build.py and rebuild with Python 3; update archive topic options as needed. External artifact links require editorial and functionality review. Every article contains source links and reconstructed creation prompts, explicitly distinguished from original prompts. All five source-informed editorial thumbnails are local SVG files; they are illustrations, not screenshots. No RSS or automated publishing configured yet.
