@@ -7,7 +7,7 @@ Start with the [project README](README.md) for local preview and deployment. Use
 | Section | What to capture |
 | --- | --- |
 | Opening | State the teaching problem and identify the artifact. Explain what the reader can do with it. |
-| Try it yourself | Link the live activity at the first step that needs it. Give readers a concrete task and something to produce, compare, or discuss. For a video, link the viewing copy where the exercise asks readers to watch it. |
+| Try it yourself | Link the live activity at the first step that needs it. Open example, activity, and media links in a new tab with `target="_blank"` and `rel="noopener noreferrer"`. Tell readers that the link opens in a new tab. Give readers a concrete task and something to produce, compare, or discuss. For a video, link the viewing copy where the exercise asks readers to watch it. |
 | Teaching judgment | Explain where the approach can mislead or fall short and how an instructor can adapt it. Describe accessibility features separately from accessibility tests actually performed. |
 | Explore the resources | Include the public artifact, relevant companion resources, and source code when available. Label the links by purpose. |
 | How we built this | Record the tool, source, inputs, important implementation decisions, and how those details were verified. Identify reconstructed prompts or proposed designs clearly. If original records are available, preserve the production sequence and handoffs. |
