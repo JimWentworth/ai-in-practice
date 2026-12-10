@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var key = 'aip-appearance-v1';
-  var valid = ['original', 'paper', 'modern'];
+  var valid = ['original', 'modern', 'illinois'];
   var root = document.documentElement;
   function apply(value, persist) {
     if (valid.indexOf(value) === -1) return;
